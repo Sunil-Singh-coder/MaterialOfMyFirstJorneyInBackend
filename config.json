@@ -1,0 +1,22 @@
+
+{
+
+    "key":{
+        "local_server" : "True ",
+        "local_uri" :  "mysql+pymysql://root:@localhost/signinfo",
+        "produc_uri" : " mysql+pymysql://root:@prohost/signinfo" ,
+        "button-login":"Login in ",
+        "button-signin":"Sign in ",
+        "gmail-user":"jdsgshsjs@gmail.com",
+        "gmail-password":"ofatjkhiiuzidxtt",
+        "admin-user": "SunilSingh",
+        "admin-password": "backend",
+        "upload-location": "C:\\Users\\DELL\\OneDrive\\Pictures\\Documents\\Desktop\\FlaskFramewrok\\BlogClass\\static",
+        "no_of_books":"2"
+
+    }
+
+
+
+
+}

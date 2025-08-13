@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+
+
+{% block body %}
+<form method="post" action="/">
+  <div class="mb-3">
+    <label for="exampleInputEmail1" class="form-label">Email address</label>
+    <input type="email" class="form-control" name="email"  id="exampleInputEmail1" aria-describedby="emailHelp">
+    <div id="emailHelp" class="form-text">We'll never share your email with anyone else.</div>
+  </div>
+  <div class="mb-3">
+    <label for="exampleInputPassword1" class="form-label">Password</label>
+    <input type="password" class="form-control" id="exampleInputPassword1" name="password">
+  </div>
+  <div class="mb-3 form-check">
+    <input type="checkbox" class="form-check-input" id="exampleCheck1">
+    <label class="form-check-label" for="exampleCheck1">Check me out</label>
+  </div>
+  <button type="submit" class="btn btn-primary">{{param["button-login"]}}</button>  
+  <a  class="btn btn-primary" href="/dashboard">{{param["button-signin"]}}</a>
+</form>
+
+<!-- access book from database  -->
+<!-- <a href="/content/math-1HK"  target="_blank"> Math -1 </a>
+<a href="/content/math-2HK"  target="_blank"> Math -2 </a> -->
+
+<div class="p-3" style="display: flex; justify-content: space-around;" > 
+{% for book in books %}
+<div style="width: 40vh; height: 50vh; border: 2px solid black; text-align: center;">
+
+  <h1>{{book.tittle}}</h1>
+  <h3>{{book.content[0:10]}}....</h3>
+  <a href="/content/{{book.slug}}"> Read more </a>
+
+</div>
+{% endfor %}
+</div>
+
+
+
+
+<div class="next p-2" style="display: flex; justify-content: space-between; ">
+
+  <a class="btn btn-primary" href="{{prev}}">Privous books</a>
+  <A class=" btn btn-primary" href="{{next}}">More books</A>
+</div>
+
+
+
+
+{% endblock%}

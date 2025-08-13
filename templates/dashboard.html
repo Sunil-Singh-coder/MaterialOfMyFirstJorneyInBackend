@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block body %}
+<h1 style="text-align: center;">Admin Panel</h1>
+<hr>
+
+<h1>Upload a file</h1>
+<form action="/uploader" method="post" enctype="multipart/form-data">
+    <input type="file" name="file1">
+    <button class="btn button-login btn-outline-success"> submit</button>
+</form>
+<hr>
+<a href="/edit/add"> <button class="btn btn-primary float-left">Add new Book</button></button></a>
+
+<a href="/logout" class="btn btn-primary float-right"> Logout</a>
+
+<table class="table table-striped border">
+<thead class="table-dark">
+    <tr>
+        <th>Sno</th>
+        <th>Tittle</th>
+        <th>IMG</th>
+        <th>Edit</th>
+        <th>Delete</th>
+    </tr>
+</thead>    
+
+<tbody>
+    {% for data in datas %}
+    <tr>
+        <td>{{loop.index}}</td>
+        <td>{{data.tittle}}</td>
+        <td>{{data.img}}</td>
+        <td><a href="/Delete/{{data.slug}}" class="btn btn-primary ">  Delete </button></td>
+        <td ><a href="/edit/{{data.sno}}" class="btn btn-primary">Edit</button></td>
+    </tr>
+    {% endfor %}       
+</tbody>
+
+</table>
+
+
+
+
+
+{% endblock %}
